@@ -1,0 +1,28 @@
+{
+  "providers": {
+    "codex": {
+      "cmd": ["codex", "exec", "--skip-git-repo-check", "{prompt}"],
+      "timeout": 3600
+    },
+    "claude": {
+      "cmd": ["claude", "-p", "{prompt}"],
+      "timeout": 3600
+    },
+    "gemini": {
+      "cmd": ["gemini", "-p", "{prompt}"],
+      "timeout": 3600
+    }
+  },
+  "routes": {
+    "code":     ["codex", "claude", "gemini"],
+    "script":   ["claude", "codex", "gemini"],
+    "research": ["gemini", "codex", "claude"],
+    "review":   ["gemini", "claude", "codex"],
+    "copy":     ["gemini", "claude", "codex"],
+    "default":  ["codex", "claude", "gemini"]
+  },
+  "webhook": {
+    "url_env": "AI_DISPATCH_NOTIFY_URL",
+    "secret_env": "AI_DISPATCH_NOTIFY_SECRET"
+  }
+}
