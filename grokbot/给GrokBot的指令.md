@@ -24,8 +24,9 @@
 
 4. 安装派活脚本：
    mkdir -p ~/tools/ai-dispatch ~/.ai-dispatch
-   从 https://github.com/xiaotian0103/werewolf-judge-record 的 claude/grokbot-video-workflow-rllakh 分支，把 grokbot/ai-dispatch/ 下的 dispatch.py 和 config.example.json 下载到 ~/tools/ai-dispatch/
+   我随这条消息附上了 dispatch.py 和 config.example.json 两个文件，请保存到 ~/tools/ai-dispatch/
    再把 config.example.json 复制为 ~/.ai-dispatch/config.json
+   保存后先通读一遍 dispatch.py，用两三句话告诉我它会做什么，再继续。
 
 5. 核对 config.json 里三条命令。分别运行 codex exec --help、claude --help、gemini --help，确认：
    - 无交互运行一条提示词的写法没变；
@@ -39,6 +40,8 @@
 
 全程不要替我订阅、付费或升级任何套餐。
 ```
+
+发这段话时，把 `ai-dispatch/` 目录下的 `dispatch.py` 和 `config.example.json` 作为附件一起发给 Bot。
 
 Gemini 这一条社区里说法不一。如果 Gemini CLI 在云电脑上登录不了，让 Bot 把报错给你看，
 再决定换成别的命令（改 `config.json` 里 `gemini` 那一行即可）。
