@@ -24,7 +24,9 @@
 
 4. 安装派活脚本：
    mkdir -p ~/tools/ai-dispatch ~/.ai-dispatch
-   我随这条消息附上了 dispatch.py 和 config.example.json 两个文件，请保存到 ~/tools/ai-dispatch/
+   把下面两个文件下载到 ~/tools/ai-dispatch/（下载不了就告诉我，我把文件作为附件发给你）：
+   https://raw.githubusercontent.com/xiaotian0103/werewolf-judge-record/claude/grokbot-video-workflow-rllakh/grokbot/ai-dispatch/dispatch.py
+   https://raw.githubusercontent.com/xiaotian0103/werewolf-judge-record/claude/grokbot-video-workflow-rllakh/grokbot/ai-dispatch/config.example.json
    再把 config.example.json 复制为 ~/.ai-dispatch/config.json
    保存后先通读一遍 dispatch.py，用两三句话告诉我它会做什么，再继续。
 
@@ -41,8 +43,6 @@
 全程不要替我订阅、付费或升级任何套餐。
 ```
 
-发这段话时，把 `ai-dispatch/` 目录下的 `dispatch.py` 和 `config.example.json` 作为附件一起发给 Bot。
-
 Gemini 这一条社区里说法不一。如果 Gemini CLI 在云电脑上登录不了，让 Bot 把报错给你看，
 再决定换成别的命令（改 `config.json` 里 `gemini` 那一行即可）。
 
@@ -56,11 +56,12 @@ Gemini 这一条社区里说法不一。如果 Gemini CLI 在云电脑上登录�
 我会自己把 URL 和密钥用安全输入的方式存成云电脑的环境变量 AI_DISPATCH_NOTIFY_URL 和 AI_DISPATCH_NOTIFY_SECRET。不要把密钥写进文件、提示词或聊天记录。
 
 这个 Routine 被触发时做这些事：
-1. 运行 python3 ~/tools/ai-dispatch/dispatch.py pending --owner [这个 Bot 的名字]
-2. 对列出的每一个任务：用 status 看过程，用 result 读结果，并且自己验证一遍（文件是否真的生成了、代码能不能跑、事实有没有出处），不要只看「成功」两个字就算数。
+1. 运行 python3 ~/tools/ai-dispatch/dispatch.py pending（不加 --owner，列出所有 Bot 派出去的）
+2. 其中由 [这个 Bot 的名字] 派出的任务：用 status 看过程，用 result 读结果，并且自己验证一遍（文件是否真的生成了、代码能不能跑、事实有没有出处），不要只看「成功」两个字就算数。
 3. 用三五句话向我汇报：做了什么、是哪家模型做的、你验证了什么、还有什么没验证。
 4. 汇报完运行 ack [任务编号] --owner [这个 Bot 的名字]。
-5. 如果 pending 是空的，直接结束，不用给我发消息。
+5. 别的 Bot 派出的任务：只告诉我「T00xx 已跑完，是某某派的」，不要验收也不要 ack，由我去通知那个 Bot。
+6. 如果 pending 是空的，直接结束，不用给我发消息。
 
 不要因为收到通知就重跑任务。失败的任务先告诉我原因，由我决定要不要重派。
 
